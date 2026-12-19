@@ -5,6 +5,8 @@ menu:
     name: "About"
     url: "/en/about/"
     weight: 20
+aliases:
+  - /about/
 ---
 
 ## Who we are  

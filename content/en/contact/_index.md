@@ -5,6 +5,8 @@ menu:
     name: "Contact"
     url: "/en/contact/"
     weight: 30
+aliases:
+  - /contact/
 ---
 
 ## Contact Intric

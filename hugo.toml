@@ -1,7 +1,10 @@
 baseURL = "http://localhost:1313/"
 title = "intric.ai Support"
 defaultContentLanguage = "en"
-defaultContentLanguageInSubdir = false
+defaultContentLanguageInSubdir = true
+
+[permalinks]
+  docs = "/docs/:slug/"
 
 [module]
   [[module.imports]]
@@ -41,6 +44,11 @@ home = ["HTML", "RSS", "JSON"]
 # Header (navbar) links — use the "main" menu
 [languages.en.menu]
   [[languages.en.menu.main]]
+  weight = 100
+  [languages.en.menu.main.params]
+    type = "search"
+
+  [[languages.en.menu.main]]
   name = "Documentation"
   url  = "/docs/"
   weight = 10
@@ -54,3 +62,15 @@ home = ["HTML", "RSS", "JSON"]
   name = "Contact"
   url  = "/contact/"
   weight = 30
+
+[languages.sv.menu]
+  [[languages.sv.menu.main]]
+  weight = 100
+  [languages.sv.menu.main.params]
+    type = "search"
+
+[languages.no.menu]
+  [[languages.no.menu.main]]
+  weight = 100
+  [languages.no.menu.main.params]
+    type = "search"

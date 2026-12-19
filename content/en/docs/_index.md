@@ -2,7 +2,8 @@
 title: Documentation
 description: Guides, troubleshooting steps, and reference material for intric.ai.
 aliases:
-- "/documentation/"
+  - "/documentation/"
+  - "/docs/"
 weight: 1
 meta:
   path: _index
@@ -22,4 +23,3 @@ slug: _index
 If you’re new to Intric, start with the [Quickstart Guide](../docs/getting-started).
 
 ---
-

@@ -1,0 +1,16 @@
+{{/* Custom navbar title with Intric logo + Support center label */}}
+{{- $logoPath := "images/intric-logo.svg" -}}
+{{- $logoLink := .Site.Home.RelPermalink -}}
+
+<a class="hx:flex hx:items-center hx:hover:opacity-75 hx:ltr:mr-auto hx:rtl:ml-auto" href="{{ $logoLink }}">
+  <img
+    class="hx:mr-2 hx:block"
+    src="{{ $logoPath | relURL }}"
+    alt="intric logo"
+    height="24"
+    width="78"
+  />
+  <span class="hx:font-extrabold hx:inline hx:select-none" title="Support center">
+    Support center
+  </span>
+</a>

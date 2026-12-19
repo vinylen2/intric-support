@@ -1,0 +1,51 @@
+en:
+  - key: functionality
+    title: Core Features in Intric
+    link: functionality
+    weight: 30
+  - key: getting-started
+    title: Getting Started
+    link: getting-started
+    weight: 10
+  - key: guides
+    title: Guides
+    link: guides
+    weight: 40
+  - key: settings-and-admin
+    title: Admin and Settings
+    link: settings-and-admin
+    weight: 20
+sv:
+  - key: funktionalitet
+    title: Kärnfunktioner i Intric
+    link: functionality
+    weight: 30
+  - key: kom-igang
+    title: Kom igång
+    link: getting-started
+    weight: 10
+  - key: guider
+    title: Guider
+    link: guides
+    weight: 40
+  - key: installningar-och-admin
+    title: Admin och inställningar
+    link: settings-and-admin
+    weight: 20
+no:
+  - key: funksjonalitet
+    title: Kjernefunksjoner i Intric
+    link: functionality
+    weight: 30
+  - key: kom-i-gang
+    title: Kom i gang
+    link: getting-started
+    weight: 10
+  - key: guider
+    title: Guider
+    link: guides
+    weight: 40
+  - key: innstillinger-og-admin
+    title: Admin og innstillinger
+    link: settings-and-admin
+    weight: 20

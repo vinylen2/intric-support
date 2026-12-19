@@ -10,15 +10,47 @@ backend:
 media_folder: "static/uploads"
 public_folder: "/uploads"
 
-# Reuse this enum for all three languages
-# The value maps to the subfolder name
-category_options: &category_options
-  - { label: "Getting started",   value: "getting-started" }
-  - { label: "Account & billing", value: "account-billing" }
-  - { label: "Troubleshooting",   value: "troubleshooting" }
-
 collections:
-  # English content pages
+  - name: "docs_sections"
+    label: "Sidebar Sections"
+    editor:
+      preview: false
+    files:
+      - name: "sections"
+        label: "Sidebar Sections"
+        file: "data/docs_sections.yaml"
+        fields:
+          - label: "English Sections"
+            name: "en"
+            widget: "list"
+            label_singular: "Section"
+            summary: "EN: {{key}} — {{title}}"
+            fields:
+              - { label: "Key", name: "key", widget: "string", pattern: ["^[a-z0-9\\-]+$", "Use kebab-case"], hint: "Lowercase key used in front matter." }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Link", name: "link", widget: "string", pattern: ["^[a-z0-9\\-/]+$", "Use kebab-case"], hint: "URL segment used in permalinks." }
+              - { label: "Weight", name: "weight", widget: "number", value_type: "int", min: 0 }
+          - label: "Swedish Sections"
+            name: "sv"
+            widget: "list"
+            label_singular: "Section"
+            summary: "SV: {{key}} — {{title}}"
+            fields:
+              - { label: "Key", name: "key", widget: "string", pattern: ["^[a-z0-9\\-]+$", "Use kebab-case"], hint: "Lowercase nyckel som används i front matter." }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Link", name: "link", widget: "string", pattern: ["^[a-z0-9\\-/]+$", "Use kebab-case"], hint: "URL-segment (oftast engelskt)." }
+              - { label: "Weight", name: "weight", widget: "number", value_type: "int", min: 0 }
+          - label: "Norwegian Sections"
+            name: "no"
+            widget: "list"
+            label_singular: "Section"
+            summary: "NO: {{key}} — {{title}}"
+            fields:
+              - { label: "Key", name: "key", widget: "string", pattern: ["^[a-z0-9\\-]+$", "Use kebab-case"], hint: "Lowercase nøkkel brukt i front matter." }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Link", name: "link", widget: "string", pattern: ["^[a-z0-9\\-/]+$", "Use kebab-case"], hint: "URL-segment (ofte engelsk)." }
+              - { label: "Weight", name: "weight", widget: "number", value_type: "int", min: 0 }
+
   - name: "pages_en"
     label: "English › Pages"
     files:
@@ -49,45 +81,56 @@ collections:
           - { label: "Title", name: "title", widget: "string", required: false }
           - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: "english_docs_functionality"
-    label: "English › Docs › Functionality"
-    folder: "content/en/docs/Functionality"
+  - name: "docs_en"
+    label: "English › Docs"
+    folder: "content/en/docs"
     create: true
     slug: "{{slug}}"
     path: "{{slug}}"
-    fields: &docs_fields
+    editor:
+      fields:
+        - { name: slug, disabled: true }
+    sort: "weight"
+    identifier_field: slug
+    summary: "{{section}} > {{title}}"
+    preview_path: "en/docs/{{slug}}"
+    view_groups:
+      - { label: "Section", field: "section" }
+    fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Description", name: "description", widget: "string", required: false }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - label: "Section"
+        name: "section"
+        widget: "relation"
+        collection: "docs_sections"
+        file: "sections"
+        search_fields:
+          - "en.*.title"
+          - "en.*.key"
+        display_fields:
+          - "en.*.title"
+        value_field: "en.*.key"
+        multiple: false
+        required: true
+      - label: "Slug"
+        name: "slug"
+        widget: "string"
+        hint: "Provide section + page slug, e.g. functionality/ai-assistants."
+        pattern:
+          - "^(functionality|getting-started|guides|settings-and-admin)/[a-z0-9]+(?:-[a-z0-9]+)*$"
+          - "Use kebab-case and prefix with a valid section."
+        disabled: true
       - { label: "Weight", name: "weight", widget: "number", value_type: "int", min: 0, required: false }
       - { label: "Draft", name: "draft", widget: "boolean", required: false }
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        label_singular: "tag"
+        allow_add: true
       - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: "english_docs_getting_started"
-    label: "English › Docs › Getting Started"
-    folder: "content/en/docs/getting-started"
-    create: true
-    slug: "{{slug}}"
-    path: "{{slug}}"
-    fields: *docs_fields
-
-  - name: "english_docs_guides"
-    label: "English › Docs › Guides"
-    folder: "content/en/docs/guides"
-    create: true
-    slug: "{{slug}}"
-    path: "{{slug}}"
-    fields: *docs_fields
-
-  - name: "english_docs_settings_admin"
-    label: "English › Docs › Settings & Admin"
-    folder: "content/en/docs/settings-and-admin"
-    create: true
-    slug: "{{slug}}"
-    path: "{{slug}}"
-    fields: *docs_fields
-
-  # Swedish content
-  - name: "swedish_pages"
+  - name: "pages_sv"
     label: "Swedish › Pages"
     files:
       - label: "Home (SV)"
@@ -95,6 +138,18 @@ collections:
         file: "content/sv/_index.md"
         fields:
           - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "About (SV)"
+        name: "about_sv"
+        file: "content/sv/about/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Contact (SV)"
+        name: "contact_sv"
+        file: "content/sv/contact/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string", required: false }
           - { label: "Body", name: "body", widget: "markdown" }
       - label: "Docs Landing (SV)"
         name: "docs_landing_sv"
@@ -105,34 +160,130 @@ collections:
           - { label: "Weight", name: "weight", widget: "number", value_type: "int", min: 0, required: false }
           - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: "swedish_docs_functionality"
-    label: "Swedish › Docs › Functionality"
-    folder: "content/sv/docs/Functionality"
+  - name: "docs_sv"
+    label: "Swedish › Docs"
+    folder: "content/sv/docs"
     create: true
     slug: "{{slug}}"
     path: "{{slug}}"
-    fields: *docs_fields
+    editor:
+      fields:
+        - { name: slug, disabled: true }
+    sort: "weight"
+    identifier_field: slug
+    summary: "{{section}} > {{title}}"
+    preview_path: "sv/docs/{{slug}}"
+    view_groups:
+      - { label: "Section", field: "section" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - label: "Section"
+        name: "section"
+        widget: "relation"
+        collection: "docs_sections"
+        file: "sections"
+        search_fields:
+          - "sv.*.title"
+          - "sv.*.key"
+        display_fields:
+          - "sv.*.title"
+        value_field: "sv.*.key"
+        multiple: false
+        required: true
+      - label: "Slug"
+        name: "slug"
+        widget: "string"
+        hint: "Provide section + page slug, e.g. funktionalitet/ai-assistenter."
+        pattern:
+          - "^(funktionalitet|kom-igang|guider|installningar-och-admin)/[a-z0-9]+(?:-[a-z0-9]+)*$"
+          - "Use kebab-case and prefix with a valid section."
+        disabled: true
+      - { label: "Weight", name: "weight", widget: "number", value_type: "int", min: 0, required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", required: false }
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        label_singular: "tagg"
+        allow_add: true
+      - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: "swedish_docs_getting_started"
-    label: "Swedish › Docs › Getting Started"
-    folder: "content/sv/docs/getting-started"
-    create: true
-    slug: "{{slug}}"
-    path: "{{slug}}"
-    fields: *docs_fields
+  - name: "pages_no"
+    label: "Norwegian › Pages"
+    files:
+      - label: "Home (NO)"
+        name: "home_no"
+        file: "content/no/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "About (NO)"
+        name: "about_no"
+        file: "content/no/about/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Contact (NO)"
+        name: "contact_no"
+        file: "content/no/contact/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string", required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Docs Landing (NO)"
+        name: "docs_landing_no"
+        file: "content/no/docs/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "string", required: false }
+          - { label: "Weight", name: "weight", widget: "number", value_type: "int", min: 0, required: false }
+          - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: "swedish_docs_guides"
-    label: "Swedish › Docs › Guides"
-    folder: "content/sv/docs/guides"
+  - name: "docs_no"
+    label: "Norwegian › Docs"
+    folder: "content/no/docs"
     create: true
     slug: "{{slug}}"
     path: "{{slug}}"
-    fields: *docs_fields
-
-  - name: "swedish_docs_settings_admin"
-    label: "Swedish › Docs › Settings & Admin"
-    folder: "content/sv/docs/settings-and-admin"
-    create: true
-    slug: "{{slug}}"
-    path: "{{slug}}"
-    fields: *docs_fields
+    editor:
+      fields:
+        - { name: slug, disabled: true }
+    sort: "weight"
+    identifier_field: slug
+    summary: "{{section}} > {{title}}"
+    preview_path: "no/docs/{{slug}}"
+    view_groups:
+      - { label: "Section", field: "section" }
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - label: "Section"
+        name: "section"
+        widget: "relation"
+        collection: "docs_sections"
+        file: "sections"
+        search_fields:
+          - "no.*.title"
+          - "no.*.key"
+        display_fields:
+          - "no.*.title"
+        value_field: "no.*.key"
+        multiple: false
+        required: true
+      - label: "Slug"
+        name: "slug"
+        widget: "string"
+        hint: "Provide section + page slug, e.g. funksjonalitet/ai-assistenter."
+        pattern:
+          - "^(funksjonalitet|kom-i-gang|guider|innstillinger-og-admin)/[a-z0-9]+(?:-[a-z0-9]+)*$"
+          - "Use kebab-case and prefix with a valid section."
+        disabled: true
+      - { label: "Weight", name: "weight", widget: "number", value_type: "int", min: 0, required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", required: false }
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        label_singular: "tag"
+        allow_add: true
+      - { label: "Body", name: "body", widget: "markdown" }
